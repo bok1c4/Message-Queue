@@ -6,7 +6,6 @@ import { PrismaService } from './prisma.service';
 import { ScheduleModule } from '@nestjs/schedule';
 import { PlanTasksModule } from './plan-tasks/plan-tasks.module';
 import { RabbitMQConfigModule } from './rabbit-mq/rabbit-mq.module';
-import { NotificationsService } from './notifications/notifications.service';
 import { NotificationsModule } from './notifications/notifications.module';
 import { UserTasksModule } from './user-tasks/user-tasks.module';
 
@@ -20,6 +19,6 @@ import { UserTasksModule } from './user-tasks/user-tasks.module';
     UserTasksModule,
   ],
   controllers: [AppController],
-  providers: [AppService, PrismaService, NotificationsService],
+  providers: [AppService, PrismaService],
 })
 export class AppModule {}

@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { EventPattern } from '@nestjs/microservices';
 
 type Subscriber = (event: any) => void;
 
@@ -33,17 +32,5 @@ export class NotificationsService {
         subscriber(event);
       });
     }
-  }
-
-  @EventPattern('improvement.deleted')
-  async handleImprovementDeleted(data: any) {
-    console.log(`Received message for user ${data.userId}: ${data.message}`);
-    this.notifySubscribers(data.userId, data);
-  }
-
-  @EventPattern('plan.expired')
-  async handlePlanExpired(data: any) {
-    console.log(`Received message for user ${data.userId}: ${data.message}`);
-    this.notifySubscribers(data.userId, data);
   }
 }
