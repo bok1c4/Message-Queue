@@ -1,5 +1,9 @@
 # Message-Queue
 
+NestJS service that runs scheduled jobs on PostgreSQL and publishes their events to RabbitMQ.
+
+`backend` · `NestJS` `PostgreSQL` `RabbitMQ` · [bok1c4.com](https://bok1c4.com/#work)
+
 ## What it is
 
 Message-Queue is a small NestJS service that runs scheduled background jobs against a PostgreSQL database and publishes events to RabbitMQ. It has three jobs: it deletes "improvement" records older than 24 hours, it deactivates subscription plans that were canceled and have reached their renewal date, and it resets each user's allowance of free improvements. When it deletes an improvement or expires a plan, it publishes an event (`improvement.deleted` or `plan.expired`) to the RabbitMQ queue `notifications_queue`. It also has a Server-Sent Events (SSE) endpoint, `GET /notifications/sse`, meant to push those events to a user's browser. The service does not create users, plans or improvements; another application writes that data (inferred: nothing in this repository creates those records).
