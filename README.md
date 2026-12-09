@@ -8,7 +8,7 @@ NestJS service that runs scheduled jobs on PostgreSQL and publishes their events
 
 Message-Queue is a small NestJS service that runs scheduled background jobs against a PostgreSQL database and publishes events to RabbitMQ. It has three jobs: it deletes "improvement" records older than 24 hours, it deactivates subscription plans that were canceled and have reached their renewal date, and it resets each user's allowance of free improvements. When it deletes an improvement or expires a plan, it publishes an event (`improvement.deleted` or `plan.expired`) to the RabbitMQ queue `notifications_queue`. It also has a Server-Sent Events (SSE) endpoint, `GET /notifications/sse`, meant to push those events to a user's browser. The service does not create users, plans or improvements; another application writes that data (inferred: nothing in this repository creates those records).
 
-It is one of the three repositories of Insightify: the [Insightify](https://github.com/bok1c4/Insightify) web app owns the database schema, writes the users, improvements and plans, and consumes `notifications_queue` in its `/api/notifications` route; [website-scraper](https://github.com/bok1c4/website-scraper) takes the page screenshots.
+It is one of the three repositories of Insightify: the Insightify web app (a private repository) owns the database schema, writes the users, improvements and plans, and consumes `notifications_queue` in its `/api/notifications` route; [website-scraper](https://github.com/bok1c4/website-scraper) takes the page screenshots.
 
 ## How it works
 
